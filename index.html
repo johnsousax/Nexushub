@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexus IA · Criação de conteúdo com IA e troca de personagem</title>
+<meta name="description" content="Aprenda a criar conteúdo com IA e fazer troca de personagem: grave no celular e vire outro personagem. Curso do Jon Sousa por R$ 47.">
+<meta property="og:title" content="Nexus IA · Troca de personagem com IA">
+<meta property="og:description" content="Grave com o celular. Vire outro personagem. Curso completo por R$ 47.">
+<meta property="og:image" content="media/og.png">
+<meta name="theme-color" content="#FAFAFC">
+<link rel="icon" href="media/og-sprite.png">
+<link rel="preload" href="fonts/pixelify-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Pixelify Sans";font-weight:600;font-display:swap;src:url(fonts/pixelify-sans-latin-600-normal.woff2) format("woff2")}@font-face{font-family:"Pixelify Sans";font-weight:700;font-display:swap;src:url(fonts/pixelify-sans-latin-700-normal.woff2) format("woff2")}@font-face{font-family:"Silkscreen";font-weight:400;font-display:swap;src:url(fonts/silkscreen-latin-400-normal.woff2) format("woff2")}@font-face{font-family:"Geist";font-weight:400;font-display:swap;src:url(fonts/geist-sans-latin-400-normal.woff2) format("woff2")}@font-face{font-family:"Geist";font-weight:500;font-display:swap;src:url(fonts/geist-sans-latin-500-normal.woff2) format("woff2")}@font-face{font-family:"Geist";font-weight:600;font-display:swap;src:url(fonts/geist-sans-latin-600-normal.woff2) format("woff2")}@font-face{font-family:"Geist";font-weight:700;font-display:swap;src:url(fonts/geist-sans-latin-700-normal.woff2) format("woff2")}@font-face{font-family:"Geist Mono";font-weight:400;font-display:swap;src:url(fonts/geist-mono-latin-400-normal.woff2) format("woff2")}</style>
+<style>
+:root{
+  --azul:#1F5BFF; --azul-claro:#5B8CFF; --grafite:#1A1B1F; --papel:#FAFAFC; --nevoa:#F2F2F5; --titanio:#8C8A85;
+  --linha:#E4E4EA; --px:4px;
+  --pixel:"Pixelify Sans", "Geist", sans-serif; --mini:"Silkscreen", monospace; --mono:"Geist Mono", monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"Geist",-apple-system,sans-serif;color:var(--grafite);background:var(--papel);line-height:1.55;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.px{image-rendering:pixelated;image-rendering:crisp-edges}
+
+/* ---------- fundo pixel ---------- */
+.grid-bg{position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(var(--linha) 1px,transparent 1px),linear-gradient(90deg,var(--linha) 1px,transparent 1px);
+  background-size:32px 32px;mask-image:radial-gradient(ellipse at 60% 40%,#000 0%,transparent 70%);opacity:.7}
+
+/* ---------- sprites ---------- */
+.sprite{background-repeat:no-repeat;image-rendering:pixelated;image-rendering:crisp-edges;
+  background-size:calc(var(--n) * 100%) 100%;animation:play var(--dur,1.1s) steps(var(--n)) infinite;aspect-ratio:var(--ar)}
+@keyframes play{from{background-position:0 0}to{background-position:calc(100% * var(--n) / (var(--n) - 1)) 0}}
+.s-criador{--n:8;--ar:172/284;background-image:url(media/px-criador.png);--dur:1.12s}
+.s-troca{--n:12;--ar:1/1;background-image:url(media/px-troca.png);--dur:1.9s}
+.s-robo{--n:8;--ar:204/276;background-image:url(media/px-robo.png);--dur:1.2s}
+.s-lagarto{--n:8;--ar:208/276;background-image:url(media/px-lagarto.png);--dur:1.1s}
+.s-celular{--n:8;--ar:128/280;background-image:url(media/px-celular.png);--dur:1.3s}
+.s-bau{--n:8;--ar:236/216;background-image:url(media/px-bau.png);--dur:1.4s}
+.float{animation:flutua 3.2s steps(8) infinite}
+@keyframes flutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+
+/* ---------- tipografia ---------- */
+.kicker{font-family:var(--mini);font-size:12px;letter-spacing:.06em;color:var(--azul);display:inline-flex;align-items:center;gap:8px}
+.kicker::before{content:"";width:8px;height:8px;background:var(--azul);animation:pisca 1s steps(2) infinite}
+@keyframes pisca{50%{opacity:0}}
+h1,h2,h3{font-family:var(--pixel);font-weight:600;letter-spacing:-.01em;line-height:1.02}
+h1{font-size:clamp(42px,7.2vw,86px)}
+h2{font-size:clamp(32px,5vw,56px)}
+h3{font-size:24px}
+.azul{color:var(--azul)}
+.sub{font-size:clamp(17px,1.6vw,20px);color:#4a4b52;max-width:560px}
+.mono{font-family:var(--mono)}
+
+/* ---------- botões ---------- */
+.btn{--sh:var(--grafite);display:inline-flex;align-items:center;gap:12px;font-family:var(--pixel);font-weight:600;font-size:20px;
+  background:var(--azul);color:#fff;padding:16px 26px;border-radius:14px;border:3px solid var(--grafite);
+  box-shadow:0 6px 0 var(--sh);transition:transform .08s steps(2),box-shadow .08s steps(2);cursor:pointer}
+.btn:hover{transform:translateY(2px);box-shadow:0 4px 0 var(--sh)}
+.btn:active{transform:translateY(6px);box-shadow:0 0 0 var(--sh)}
+.btn .seta{display:inline-block;animation:anda .6s steps(2) infinite}
+@keyframes anda{50%{transform:translateX(4px)}}
+.btn.claro{background:#fff;color:var(--grafite)}
+.selos{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-family:var(--mini);font-size:11px;color:var(--titanio)}
+.selos span::before{content:"■ ";color:var(--azul)}
+
+/* ---------- nav ---------- */
+nav{position:sticky;top:0;z-index:50;background:rgba(250,250,252,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--pixel);font-weight:700;font-size:22px}
+.logo i{width:28px;height:28px;border-radius:8px;background:var(--azul);display:grid;place-items:center;position:relative;overflow:hidden}
+.logo i::before{content:"";width:12px;height:12px;background:#fff;box-shadow:4px 4px 0 var(--grafite);animation:troca-logo 2.4s steps(1) infinite}
+@keyframes troca-logo{50%{background:var(--grafite);box-shadow:4px 4px 0 #fff}}
+nav .btn{font-size:15px;padding:9px 16px;border-width:2px;box-shadow:0 4px 0 var(--grafite);border-radius:12px}
+.nav-links{display:flex;gap:26px;font-size:14px;color:#55565c}
+.nav-links a:hover{color:var(--azul)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:56px 0 40px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;position:relative}
+.hero h1 .cursor{display:inline-block;width:.42em;height:.82em;background:var(--azul);vertical-align:-.06em;margin-left:6px;animation:pisca 1s steps(2) infinite}
+.hero .sub{margin:22px 0 30px}
+.typed{display:inline}
+.palco{position:relative;height:560px;display:flex;justify-content:center;align-items:center}
+.celular{position:relative;width:270px;aspect-ratio:9/18.6;border-radius:38px;background:var(--grafite);padding:10px;box-shadow:0 30px 60px -20px rgba(31,91,255,.35),0 0 0 3px var(--grafite)}
+.tela{position:relative;width:100%;height:100%;border-radius:30px;overflow:hidden;background:#000}
+.tela video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .01s}
+.tela video.off{opacity:0}
+.tela .glitch{position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:repeating-linear-gradient(0deg,rgba(31,91,255,.9) 0 6px,transparent 6px 14px);mix-blend-mode:screen}
+.tela.trocando .glitch{animation:glitch .5s steps(5) 1}
+@keyframes glitch{0%{opacity:1;transform:translateY(-100%)}100%{opacity:1;transform:translateY(100%)}}
+.tela .chip{position:absolute;top:14px;left:14px;font-family:var(--mini);font-size:10px;color:#fff;background:rgba(26,27,31,.7);padding:6px 9px;border-radius:8px;display:flex;gap:6px;align-items:center}
+.tela .chip b{width:7px;height:7px;background:#ff3b3b;border-radius:2px;animation:pisca 1s steps(2) infinite}
+.tela .rotulo{position:absolute;bottom:14px;left:14px;right:14px;font-family:var(--pixel);color:#fff;font-size:17px;display:flex;justify-content:space-between;align-items:center}
+.tela .rotulo span{background:var(--azul);padding:4px 10px;border-radius:8px}
+.palco .s-criador{position:absolute;left:-6px;bottom:40px;width:120px}
+.palco .s-robo{position:absolute;right:0;top:40px;width:96px}
+.balao{position:absolute;right:-8px;top:-4px;font-family:var(--mini);font-size:10px;background:#fff;border:2px solid var(--grafite);border-radius:10px;padding:6px 8px;white-space:nowrap}
+.pixels{position:absolute;inset:0;pointer-events:none}
+.pixels i{position:absolute;width:8px;height:8px;background:var(--azul);opacity:.0;animation:sobe 4s steps(10) infinite}
+@keyframes sobe{0%{opacity:0;transform:translateY(0)}20%{opacity:.9}100%{opacity:0;transform:translateY(-140px)}}
+
+/* ---------- ticker ---------- */
+.ticker{background:var(--grafite);color:#fff;overflow:hidden;border-block:3px solid var(--grafite);padding:14px 0}
+.ticker .faixa{display:flex;gap:40px;width:max-content;animation:rola 28s linear infinite;font-family:var(--pixel);font-size:22px}
+.ticker .faixa span{display:flex;align-items:center;gap:40px;white-space:nowrap}
+.ticker .faixa span::after{content:"";width:10px;height:10px;background:var(--azul-claro)}
+@keyframes rola{to{transform:translateX(-50%)}}
+
+/* ---------- seções ---------- */
+section{padding:96px 0;position:relative}
+.cab{max-width:720px;margin-bottom:44px}
+.cab h2{margin:14px 0 14px}
+.cab p{color:#55565c;font-size:18px}
+
+/* passos */
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.passo{background:#fff;border:2px solid var(--grafite);border-radius:20px;padding:26px;position:relative;box-shadow:0 6px 0 var(--grafite)}
+.passo .num{font-family:var(--mini);font-size:11px;color:var(--titanio)}
+.passo .arte{height:150px;display:flex;align-items:flex-end;justify-content:center;margin:10px 0 18px;background:var(--nevoa);border-radius:14px;padding-bottom:10px}
+.passo .arte .sprite{height:130px;width:calc(130px * var(--ar))}
+.passo p{color:#55565c;margin-top:8px}
+
+/* portfólio */
+.abas{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.aba{font-family:var(--mini);font-size:12px;padding:10px 14px;border-radius:12px;border:2px solid var(--grafite);background:#fff;cursor:pointer}
+.aba.on{background:var(--grafite);color:#fff}
+.galeria{columns:4 240px;column-gap:16px}
+.card{break-inside:avoid;margin-bottom:16px;border-radius:18px;overflow:hidden;position:relative;background:var(--grafite);border:2px solid var(--grafite)}
+.card video{width:100%;height:auto;background:#111}
+.card .tag{position:absolute;left:10px;top:10px;font-family:var(--mini);font-size:10px;color:#fff;background:rgba(26,27,31,.72);padding:5px 8px;border-radius:8px}
+.card .leg{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;color:#fff;font-size:13px;font-weight:500;background:linear-gradient(transparent,rgba(0,0,0,.7))}
+.card.some{display:none}
+.nota{margin-top:10px;font-family:var(--mini);font-size:11px;color:var(--titanio)}
+
+/* fases */
+.fases{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.fase{background:#fff;border:2px solid var(--linha);border-radius:20px;padding:24px 24px 22px;display:grid;grid-template-columns:64px 1fr;gap:18px;transition:border-color .2s}
+.fase:hover{border-color:var(--azul)}
+.fase .lv{width:64px;height:64px;border-radius:16px;background:var(--nevoa);display:grid;place-items:center;font-family:var(--pixel);font-size:26px;font-weight:700;color:var(--azul)}
+.fase h3{font-size:22px;margin-bottom:6px}
+.fase p{color:#55565c;font-size:15px}
+.xp{margin-top:14px;height:12px;border-radius:6px;background:var(--nevoa);overflow:hidden;display:flex;gap:3px;padding:2px}
+.xp i{flex:1;background:var(--azul);border-radius:2px;transform:scaleY(0);transform-origin:bottom;transition:transform .05s}
+.fase.vis .xp i{transform:scaleY(1)}
+.fase-destaque{grid-column:1/-1;background:var(--grafite);color:#fff;border-color:var(--grafite);grid-template-columns:1fr auto;align-items:center}
+.fase-destaque p{color:#c9c9d2}
+.fase-destaque .sprite{height:150px;width:calc(150px * var(--ar))}
+
+/* pra quem */
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+.lista{background:#fff;border:2px solid var(--grafite);border-radius:20px;padding:28px;box-shadow:0 6px 0 var(--grafite)}
+.lista.nao{box-shadow:none;border-color:var(--linha);background:var(--nevoa)}
+.lista h3{margin-bottom:16px}
+.lista li{list-style:none;padding:10px 0 10px 30px;position:relative;border-top:1px solid var(--linha)}
+.lista li::before{content:"";position:absolute;left:4px;top:17px;width:10px;height:10px;background:var(--azul);box-shadow:4px 4px 0 var(--grafite)}
+.lista.nao li::before{background:var(--titanio);box-shadow:none}
+
+/* oferta */
+.oferta{background:var(--grafite);color:#fff;overflow:hidden}
+.oferta .grid-bg{opacity:.08;background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);mask-image:none}
+.oferta .wrap{display:grid;grid-template-columns:1fr 420px;gap:48px;align-items:center;position:relative}
+.oferta .cab p{color:#c9c9d2}
+.oferta .kicker{color:var(--azul-claro)}.oferta .kicker::before{background:var(--azul-claro)}
+.preco{background:#fff;color:var(--grafite);border-radius:26px;padding:30px;border:3px solid #fff;box-shadow:0 0 0 3px var(--azul),0 30px 60px -20px rgba(91,140,255,.5);position:relative}
+.preco .topo{display:flex;justify-content:space-between;align-items:flex-start}
+.preco .valor{font-family:var(--pixel);font-weight:700;font-size:84px;line-height:1;margin:14px 0 4px;display:flex;align-items:flex-start;gap:6px}
+.preco .valor small{font-size:28px;margin-top:10px}
+.preco .det{font-family:var(--mini);font-size:11px;color:var(--titanio);margin-bottom:20px}
+.preco ul{list-style:none;margin-bottom:24px}
+.preco li{padding:9px 0 9px 28px;position:relative;font-size:15px;border-top:1px solid var(--linha)}
+.preco li::before{content:"✓";position:absolute;left:2px;color:var(--azul);font-weight:700}
+.preco .btn{width:100%;justify-content:center}
+.preco .s-bau{width:84px;margin-top:-10px}
+.garantia{display:flex;gap:14px;align-items:center;margin-top:18px;font-size:13px;color:#55565c}
+.garantia b{font-family:"Geist";font-weight:700;font-size:30px;color:var(--azul);line-height:1}
+.oferta .s-lagarto{width:130px}
+
+/* bônus */
+.bonus{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.bonus div{border:2px dashed var(--azul);border-radius:18px;padding:22px;background:#fff}
+.bonus .mini{font-family:var(--mini);font-size:11px;color:var(--azul)}
+.bonus h3{font-size:21px;margin:8px 0 6px}
+.bonus p{color:#55565c;font-size:15px}
+
+/* sobre */
+.sobre .wrap{display:grid;grid-template-columns:300px 1fr;gap:50px;align-items:center}
+.cartao-jon{background:var(--nevoa);border-radius:26px;padding:30px;display:flex;flex-direction:column;align-items:center;gap:14px;border:2px solid var(--linha)}
+.cartao-jon .s-criador{width:150px}
+.cartao-jon .hp{width:100%;font-family:var(--mini);font-size:10px;display:grid;gap:6px}
+.hp div{display:grid;grid-template-columns:44px 1fr;align-items:center;gap:8px}
+.hp span{height:10px;border-radius:4px;background:#fff;overflow:hidden}
+.hp span i{display:block;height:100%;background:var(--azul)}
+.sobre p{color:#55565c;font-size:18px;margin-top:14px}
+.ig{display:inline-flex;margin-top:22px;gap:10px;align-items:center;font-weight:600;color:var(--azul)}
+
+/* faq */
+.faq{max-width:820px}
+details{border-top:2px solid var(--linha);padding:20px 0}
+details:last-child{border-bottom:2px solid var(--linha)}
+summary{cursor:pointer;list-style:none;font-family:var(--pixel);font-size:22px;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--azul);font-size:26px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:#55565c;margin-top:12px;max-width:680px}
+
+/* final */
+.final{text-align:center;padding:110px 0 130px;overflow:hidden}
+.final .s-troca{width:200px;margin:0 auto 10px}
+.final h2{max-width:780px;margin:0 auto 18px}
+.final .sub{margin:0 auto 30px}
+.final .selos{justify-content:center}
+
+footer{border-top:1px solid var(--linha);padding:34px 0 110px;font-size:13px;color:var(--titanio)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer img{height:22px}
+
+/* barra fixa mobile */
+.barra{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none;align-items:center;justify-content:space-between;gap:12px;background:var(--grafite);color:#fff;border-radius:18px;padding:10px 10px 10px 18px;box-shadow:0 14px 30px -10px rgba(0,0,0,.45);transform:translateY(140%);transition:transform .3s steps(6)}
+.barra.on{transform:none}
+.barra b{font-family:var(--pixel);font-size:24px}
+.barra small{display:block;font-family:var(--mini);font-size:9px;color:#aaa}
+.barra .btn{font-size:16px;padding:11px 16px;border-color:#fff;box-shadow:0 4px 0 #fff;border-radius:12px}
+
+/* revelar */
+.rev{opacity:0;transform:translateY(24px)}
+.rev.vis{opacity:1;transform:none;transition:opacity .5s steps(5),transform .5s steps(5)}
+
+@media (max-width:900px){
+  .nav-links{display:none}
+  .hero{padding-top:34px}
+  .hero .wrap{grid-template-columns:1fr;gap:10px}
+  .palco{height:500px}
+  .celular{width:226px}
+  .palco .s-criador{width:84px;left:0;bottom:70px}
+  .palco .float{right:-6px!important}
+  .passos,.bonus{grid-template-columns:1fr}
+  .fases{grid-template-columns:1fr}
+  .fase-destaque{grid-template-columns:1fr}
+  .fase-destaque .sprite{height:120px;width:calc(120px * var(--ar));justify-self:center}
+  .duas{grid-template-columns:1fr}
+  .oferta .wrap{grid-template-columns:1fr}
+  .sobre .wrap{grid-template-columns:1fr;gap:28px}
+  .galeria{columns:2 150px;column-gap:10px}
+  .card{margin-bottom:10px;border-radius:14px}
+  section{padding:72px 0}
+  .barra{display:flex}
+  .btn{font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#topo" class="logo"><i></i>Nexus IA</a>
+    <div class="nav-links">
+      <a href="#portfolio">Portfólio</a><a href="#fases">O que aprende</a><a href="#oferta">Preço</a><a href="#faq">Dúvidas</a>
+    </div>
+    <a href="#oferta" class="btn">R$ 47</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="topo">
+  <div class="grid-bg"></div>
+  <div class="wrap">
+    <div>
+      <span class="kicker">CURSO · CONTEÚDO COM IA</span>
+      <h1 style="margin-top:18px">Grave no celular.<br><span class="azul typed" data-text="Vire outro personagem."></span><span class="cursor"></span></h1>
+      <p class="sub">Eu te mostro, passo a passo, como crio vídeos com IA e faço troca de personagem: você grava o movimento e a IA coloca outra pessoa, outro corpo, outra roupa ou um cartoon no seu lugar.</p>
+      <a href="#oferta" class="btn" data-checkout>Quero aprender por R$ 47 <span class="seta">▶</span></a>
+      <div class="selos"><span>Acesso imediato</span><span>Garantia de 7 dias</span><span>Pagamento único</span></div>
+    </div>
+    <div class="palco">
+      <div class="pixels" id="pixels"></div>
+      <div class="celular">
+        <div class="tela" id="tela">
+          <video id="vA" src="media/troca-a.mp4" poster="media/troca-a.jpg" muted playsinline loop autoplay preload="auto"></video>
+          <video id="vB" class="off" src="media/troca-b.mp4" poster="media/troca-b.jpg" muted playsinline loop preload="auto"></video>
+          <div class="glitch"></div>
+          <div class="chip"><b></b>REC · IA</div>
+          <div class="rotulo"><span id="rot">Personagem A</span><small style="font-family:var(--mini);font-size:10px">troca ▸</small></div>
+        </div>
+      </div>
+      <div class="sprite s-criador px" role="img" aria-label="Criador em pixel art filmando com o celular"></div>
+      <div class="float" style="position:absolute;right:0;top:40px;width:96px">
+        <div class="sprite s-robo" style="width:96px" role="img" aria-label="Robô de IA"></div>
+        <div class="balao">oi, eu sou a IA</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div class="faixa">
+  <span>TROCA DE PERSONAGEM</span><span>PERSONAGEM DE IA</span><span>CARTOON 3D</span><span>VÍDEO COMERCIAL</span><span>CINEMATOGRÁFICO</span><span>HIGGSFIELD</span><span>SEM PARECER IA</span>
+  <span>TROCA DE PERSONAGEM</span><span>PERSONAGEM DE IA</span><span>CARTOON 3D</span><span>VÍDEO COMERCIAL</span><span>CINEMATOGRÁFICO</span><span>HIGGSFIELD</span><span>SEM PARECER IA</span>
+</div></div>
+
+<!-- COMO FUNCIONA -->
+<section>
+  <div class="wrap">
+    <div class="cab rev">
+      <span class="kicker">COMO FUNCIONA</span>
+      <h2>3 passos. <span class="azul">1 personagem novo.</span></h2>
+      <p>Sem estúdio, sem câmera cara e sem precisar mostrar o rosto. O celular que você já tem resolve.</p>
+    </div>
+    <div class="passos">
+      <div class="passo rev"><span class="num">PASSO 01</span><div class="arte"><div class="sprite s-criador"></div></div><h3>Grave</h3><p>Você grava o movimento, a dança ou a fala no celular. É a base do vídeo.</p></div>
+      <div class="passo rev"><span class="num">PASSO 02</span><div class="arte"><div class="sprite s-troca"></div></div><h3>Troque</h3><p>A IA coloca o seu personagem no seu lugar: outro rosto, outro corpo, outra roupa, outro cenário.</p></div>
+      <div class="passo rev"><span class="num">PASSO 03</span><div class="arte"><div class="sprite s-celular"></div></div><h3>Poste</h3><p>Acabamento para não parecer IA: corte seco no gesto, som e legenda. Pronto pro Reels e TikTok.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFÓLIO -->
+<section id="portfolio" style="background:var(--nevoa)">
+  <div class="wrap">
+    <div class="cab rev">
+      <span class="kicker">PORTFÓLIO</span>
+      <h2>Tudo isso foi feito <span class="azul">com IA.</span></h2>
+      <p>Vídeos que eu criei. No curso você aprende o caminho de cada um.</p>
+    </div>
+    <div class="abas" role="tablist">
+      <button class="aba on" data-f="todos">TODOS</button>
+      <button class="aba" data-f="troca">TROCA DE PERSONAGEM</button>
+      <button class="aba" data-f="cartoon">CARTOON</button>
+      <button class="aba" data-f="ads">COMERCIAIS</button>
+      <button class="aba" data-f="cine">CINEMA</button>
+    </div>
+    <div class="galeria" id="galeria">
+      <div class="card" data-c="troca"><video data-src="media/troca-a.mp4" poster="media/troca-a.jpg" muted playsinline loop preload="none"></video><span class="tag">TROCA</span><span class="leg">Personagem de IA no lugar de quem gravou</span></div>
+      <div class="card" data-c="cartoon"><video data-src="media/cartoon-praia.mp4" poster="media/cartoon-praia.jpg" muted playsinline loop preload="none"></video><span class="tag">CARTOON</span><span class="leg">Série cartoon na quebrada</span></div>
+      <div class="card" data-c="troca"><video data-src="media/modelo-selfie.mp4" poster="media/modelo-selfie.jpg" muted playsinline loop preload="none"></video><span class="tag">TROCA</span><span class="leg">Selfie falando, com a minha modelo de IA</span></div>
+      <div class="card" data-c="cartoon"><video data-src="media/cartoon-moto.mp4" poster="media/cartoon-moto.jpg" muted playsinline loop preload="none"></video><span class="tag">CARTOON</span><span class="leg">Câmera olho de peixe, ação o tempo todo</span></div>
+      <div class="card" data-c="ads"><video data-src="media/ad-familia.mp4" poster="media/ad-familia.jpg" muted playsinline loop preload="none"></video><span class="tag">COMERCIAL</span><span class="leg">Anúncio para cliente de saúde</span></div>
+      <div class="card" data-c="cine"><video data-src="media/cine-lencois.mp4" poster="media/cine-lencois.jpg" muted playsinline loop preload="none"></video><span class="tag">CINEMA</span><span class="leg">Lençóis Maranhenses, sem sair de casa</span></div>
+      <div class="card" data-c="troca"><video data-src="media/troca-b.mp4" poster="media/troca-b.jpg" muted playsinline loop preload="none"></video><span class="tag">TROCA</span><span class="leg">Troca de roupa e de personagem no mesmo take</span></div>
+      <div class="card" data-c="cartoon"><video data-src="media/cartoon-grana.mp4" poster="media/cartoon-grana.jpg" muted playsinline loop preload="none"></video><span class="tag">CARTOON</span><span class="leg">Personagem 3D em cenário real</span></div>
+      <div class="card" data-c="cartoon"><video data-src="media/cartoon-paredao.mp4" poster="media/cartoon-paredao.jpg" muted playsinline loop preload="none"></video><span class="tag">CARTOON</span><span class="leg">Baile de favela com multidão</span></div>
+      <div class="card" data-c="ads"><video data-src="media/ad-medica.mp4" poster="media/ad-medica.jpg" muted playsinline loop preload="none"></video><span class="tag">COMERCIAL</span><span class="leg">Médica em atendimento online</span></div>
+      <div class="card" data-c="cartoon"><video data-src="media/cartoon-dj.mp4" poster="media/cartoon-dj.jpg" muted playsinline loop preload="none"></video><span class="tag">CARTOON</span><span class="leg">Clipe com DJ e paredão</span></div>
+      <div class="card" data-c="cine"><video data-src="media/cine-jeep.mp4" poster="media/cine-jeep.jpg" muted playsinline loop preload="none"></video><span class="tag">CINEMA</span><span class="leg">Take de cinema para turismo</span></div>
+      <div class="card" data-c="cartoon"><video data-src="media/cartoon-baile.mp4" poster="media/cartoon-baile.jpg" muted playsinline loop preload="none"></video><span class="tag">CARTOON</span><span class="leg">O mesmo personagem em várias cenas</span></div>
+    </div>
+    <p class="nota">▸ Trechos curtos e sem som dos vídeos originais.</p>
+  </div>
+</section>
+
+<!-- FASES -->
+<section id="fases">
+  <div class="wrap">
+    <div class="cab rev">
+      <span class="kicker">O QUE VOCÊ VAI APRENDER</span>
+      <h2>6 fases. Do zero <span class="azul">ao primeiro vídeo postado.</span></h2>
+      <p>Cada fase é uma tela do jogo: você passa de uma pra outra com o vídeo pronto na mão.</p>
+    </div>
+    <div class="fases">
+      <div class="fase rev"><div class="lv">01</div><div><h3>Start: ferramentas e conta</h3><p>Quais IAs eu uso, onde clicar e como começar gastando pouco de crédito.</p><div class="xp"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+      <div class="fase rev"><div class="lv">02</div><div><h3>Seu personagem de IA</h3><p>Crie um personagem só seu, com o mesmo rosto em todas as cenas: corpo, cabelo, roupa e estilo.</p><div class="xp"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+      <div class="fase rev"><div class="lv">03</div><div><h3>Troca de personagem</h3><p>Grave você e coloque o personagem no seu lugar, copiando cada movimento. Troca de rosto, corpo e roupa.</p><div class="xp"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+      <div class="fase rev"><div class="lv">04</div><div><h3>Sem cara de IA</h3><p>Luz, enquadramento e corte seco no gesto (o estalo de dedo) para o vídeo parecer gravado de verdade.</p><div class="xp"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+      <div class="fase rev"><div class="lv">05</div><div><h3>Cartoon e cinema</h3><p>Personagens 3D em cenário real, câmera olho de peixe, takes de cinema e trocas rápidas de câmera.</p><div class="xp"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+      <div class="fase rev"><div class="lv">06</div><div><h3>Postar e vender</h3><p>Como montar o perfil, o que postar e como oferecer vídeos com IA para empresas e clientes.</p><div class="xp"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+      <div class="fase fase-destaque rev"><div><span class="kicker" style="color:var(--azul-claro)">FASE BÔNUS</span><h3 style="margin:10px 0 6px;font-size:28px">Crie o seu mascote viral</h3><p>O mesmo método que uso na série cartoon: um personagem com estilo próprio, que o público reconhece em qualquer vídeo.</p></div><div class="sprite s-lagarto"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRA QUEM -->
+<section style="background:var(--nevoa)">
+  <div class="wrap">
+    <div class="cab rev"><span class="kicker">PRA QUEM É</span><h2>Se você quer criar, <span class="azul">é pra você.</span></h2></div>
+    <div class="duas">
+      <div class="lista rev">
+        <h3>É pra você se…</h3>
+        <ul>
+          <li>Quer criar conteúdo mas não quer (ou não pode) aparecer</li>
+          <li>Quer ter um personagem de IA que posta por você</li>
+          <li>Já viu esses vídeos de troca e quer saber como faz</li>
+          <li>Quer vender vídeos com IA para lojas e empresas</li>
+          <li>Começa do zero e quer o caminho direto</li>
+        </ul>
+      </div>
+      <div class="lista nao rev">
+        <h3>Não é pra você se…</h3>
+        <ul>
+          <li>Quer usar o rosto de alguém sem autorização</li>
+          <li>Quer criar golpe, perfil falso ou enganar pessoas</li>
+          <li>Não quer gravar nem testar nada</li>
+        </ul>
+        <div style="display:flex;justify-content:flex-end;margin-top:18px"><div class="sprite s-robo float" style="width:90px"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BÔNUS -->
+<section>
+  <div class="wrap">
+    <div class="cab rev"><span class="kicker">BÔNUS</span><h2>Vem junto, <span class="azul">sem pagar a mais.</span></h2></div>
+    <div class="bonus">
+      <div class="rev"><span class="mini">BÔNUS 01</span><h3>Meus prompts prontos</h3><p>Os textos que eu uso para criar personagem, cena e movimento. É só copiar e trocar o detalhe.</p></div>
+      <div class="rev"><span class="mini">BÔNUS 02</span><h3>Checklist anti-IA</h3><p>A lista que eu confiro antes de postar para o vídeo não ter cara de inteligência artificial.</p></div>
+      <div class="rev"><span class="mini">BÔNUS 03</span><h3>Tabela de preços</h3><p>Quanto cobrar por vídeo com IA quando você começar a vender para clientes.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- OFERTA -->
+<section class="oferta" id="oferta">
+  <div class="grid-bg"></div>
+  <div class="wrap">
+    <div>
+      <div class="cab rev" style="margin-bottom:24px">
+        <span class="kicker">PRESS START</span>
+        <h2 style="color:#fff">Tudo por menos que <span style="color:var(--azul-claro)">um lanche.</span></h2>
+        <p>Um pagamento só, acesso na hora e 7 dias para testar. Se não for pra você, devolvemos o valor.</p>
+      </div>
+      <div class="sprite s-lagarto rev"></div>
+    </div>
+    <div class="preco rev">
+      <div class="topo"><span class="kicker">NEXUS IA</span><div class="sprite s-bau"></div></div>
+      <div class="valor"><small>R$</small>47</div>
+      <div class="det">PAGAMENTO ÚNICO · ACESSO IMEDIATO</div>
+      <ul>
+        <li>6 fases em vídeo, do zero ao vídeo postado</li>
+        <li>Troca de personagem: rosto, corpo e roupa</li>
+        <li>Criação do seu personagem de IA</li>
+        <li>Cartoon, comercial e cinema com IA</li>
+        <li>3 bônus: prompts, checklist e tabela de preços</li>
+      </ul>
+      <a href="#" class="btn" data-checkout>Garantir minha vaga <span class="seta">▶</span></a>
+      <div class="garantia"><b>7</b><span>dias de garantia. Pediu, devolvemos.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section class="sobre">
+  <div class="wrap">
+    <div class="cartao-jon rev">
+      <div class="sprite s-criador"></div>
+      <div style="font-family:var(--pixel);font-size:22px">JON · LV 21</div>
+      <div class="hp">
+        <div>IA<span><i style="width:95%"></i></span></div>
+        <div>VÍDEO<span><i style="width:88%"></i></span></div>
+        <div>VENDAS<span><i style="width:82%"></i></span></div>
+      </div>
+    </div>
+    <div class="rev">
+      <span class="kicker">QUEM ENSINA</span>
+      <h2 style="margin-top:14px">Prazer, <span class="azul">Jon Sousa.</span></h2>
+      <p>Sou de São Luís (MA) e trabalho com IA todos os dias: crio personagens, faço troca de personagem, vídeos cartoon e comerciais para clientes. Também sou fundador da NexusUp, agência de marketing e sistemas.</p>
+      <p>Neste curso eu abro o meu processo real, o mesmo dos vídeos que você viu aqui em cima.</p>
+      <a class="ig" href="https://www.instagram.com/jonsousax" target="_blank" rel="noopener">▶ @jonsousax no Instagram</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="background:var(--nevoa)">
+  <div class="wrap">
+    <div class="cab rev"><span class="kicker">DÚVIDAS</span><h2>Perguntas <span class="azul">frequentes</span></h2></div>
+    <div class="faq">
+      <details><summary>Preciso de computador?</summary><p>Não. As ferramentas que uso rodam no navegador, então dá para fazer no celular. No computador fica mais confortável, mas não é obrigatório.</p></details>
+      <details><summary>As ferramentas de IA são pagas?</summary><p>Algumas têm plano gratuito para testar e outras cobram por crédito. No curso eu mostro como gastar o mínimo possível enquanto aprende.</p></details>
+      <details><summary>Nunca mexi com IA. Consigo?</summary><p>Consegue. A Fase 1 começa do zero, com cada clique mostrado na tela.</p></details>
+      <details><summary>Como recebo o acesso?</summary><p>Logo depois do pagamento aprovado você recebe o acesso para assistir quando quiser.</p></details>
+      <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Pediu dentro do prazo, devolvemos 100% do valor.</p></details>
+      <details><summary>Posso usar o rosto de qualquer pessoa?</summary><p>Não. Use o seu próprio rosto, um personagem criado por IA ou o de alguém que autorizou. Usar a imagem de outra pessoa sem permissão pode dar problema na lei e nas redes.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final">
+  <div class="grid-bg"></div>
+  <div class="wrap" style="position:relative">
+    <div class="sprite s-troca"></div>
+    <h2>Seu próximo vídeo pode ter <span class="azul">outro protagonista.</span></h2>
+    <p class="sub">Entre hoje no Nexus IA por R$ 47 e faça a sua primeira troca de personagem ainda esta semana.</p>
+    <a href="#" class="btn" data-checkout>Quero entrar agora <span class="seta">▶</span></a>
+    <div class="selos"><span>Acesso imediato</span><span>Garantia de 7 dias</span><span>Pagamento único</span></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Nexus IA · Jon Sousa · São Luís, MA</span>
+    <a href="https://nexusup.company" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:10px">Desenvolvido por <img src="media/nexusup.svg" alt="NexusUp Company"></a>
+  </div>
+</footer>
+
+<div class="barra" id="barra">
+  <div><b>R$ 47</b><small>ACESSO IMEDIATO</small></div>
+  <a href="#" class="btn" data-checkout>Quero o curso ▶</a>
+</div>
+
+<script>
+/* ===== CONFIGURAÇÃO =====
+   Cole aqui o link do checkout (Kiwify, Hotmart, Asaas, SyncPay...).
+   Enquanto estiver vazio, os botões abrem o WhatsApp do Jon. */
+const CHECKOUT_URL = "";
+const WHATS = "5598970050096";
+const MSG = "Oi Jon! Quero entrar no curso Nexus IA (troca de personagem com IA) por R$ 47.";
+
+document.querySelectorAll('[data-checkout]').forEach(b=>{
+  b.href = CHECKOUT_URL || ("https://wa.me/"+WHATS+"?text="+encodeURIComponent(MSG));
+  b.target="_blank"; b.rel="noopener";
+});
+
+/* digitação pixel no título */
+const t=document.querySelector('.typed'); const txt=t.dataset.text; let i=0;
+(function tip(){ t.textContent=txt.slice(0,i); if(i++<txt.length) setTimeout(tip,70); })();
+
+/* troca de personagem no celular */
+const vA=document.getElementById('vA'), vB=document.getElementById('vB'), tela=document.getElementById('tela'), rot=document.getElementById('rot');
+let lado=0;
+setInterval(()=>{
+  tela.classList.remove('trocando'); void tela.offsetWidth; tela.classList.add('trocando');
+  setTimeout(()=>{
+    lado=1-lado;
+    const on=lado?vB:vA, off=lado?vA:vB;
+    on.currentTime=0; on.play().catch(()=>{}); on.classList.remove('off'); off.classList.add('off');
+    rot.textContent= lado ? 'Personagem B' : 'Personagem A';
+  },250);
+},3200);
+
+/* pixels subindo no palco */
+const px=document.getElementById('pixels');
+for(let k=0;k<14;k++){const e=document.createElement('i');e.style.left=(Math.random()*100)+'%';e.style.top=(40+Math.random()*55)+'%';
+  e.style.animationDelay=(Math.random()*4)+'s';if(k%3==0)e.style.background='#1A1B1F';px.appendChild(e);}
+
+/* revelar ao rolar + barra de XP */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting) return; e.target.classList.add('vis');
+  e.target.querySelectorAll('.xp i').forEach((b,n)=>b.style.transitionDelay=(n*70)+'ms');
+  io.unobserve(e.target);
+}),{threshold:.15});
+document.querySelectorAll('.rev').forEach(el=>io.observe(el));
+
+/* vídeos do portfólio: carregam e tocam só quando aparecem */
+const vio=new IntersectionObserver(es=>es.forEach(e=>{
+  const v=e.target;
+  if(e.isIntersecting){ if(!v.src){v.src=v.dataset.src;} v.play().catch(()=>{}); }
+  else v.pause();
+}),{threshold:.3});
+document.querySelectorAll('#galeria video').forEach(v=>vio.observe(v));
+
+/* filtros */
+document.querySelectorAll('.aba').forEach(a=>a.addEventListener('click',()=>{
+  document.querySelectorAll('.aba').forEach(x=>x.classList.toggle('on',x===a));
+  const f=a.dataset.f;
+  document.querySelectorAll('#galeria .card').forEach(c=>c.classList.toggle('some',f!=='todos'&&c.dataset.c!==f));
+}));
+
+/* barra fixa no celular */
+const barra=document.getElementById('barra'), heroEnd=()=>document.querySelector('.hero').offsetHeight;
+const oferta=document.getElementById('oferta');
+addEventListener('scroll',()=>{
+  const r=oferta.getBoundingClientRect(); const naOferta=r.top<innerHeight&&r.bottom>0;
+  barra.classList.toggle('on',scrollY>heroEnd()-100&&!naOferta);
+},{passive:true});
+</script>
+</body>
+</html>
