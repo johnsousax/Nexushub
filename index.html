@@ -228,6 +228,50 @@ footer img{height:22px}
 .barra small{display:block;font-family:var(--mini);font-size:9px;color:#aaa}
 .barra .btn{font-size:16px;padding:11px 16px;border-color:#fff;box-shadow:0 4px 0 #fff;border-radius:12px}
 
+
+/* antes e depois */
+.ad{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.comp{position:relative;border-radius:22px;overflow:hidden;border:3px solid var(--grafite);box-shadow:0 8px 0 var(--grafite);aspect-ratio:9/16;max-height:640px;margin-inline:auto;width:100%;max-width:400px;background:#000;touch-action:pan-y}
+.comp video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.comp .topo-v{clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
+.comp .linha{position:absolute;top:0;bottom:0;left:var(--x,50%);width:4px;margin-left:-2px;background:#fff;pointer-events:none}
+.comp .alca{position:absolute;top:50%;left:var(--x,50%);width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:14px;background:var(--azul);border:3px solid #fff;display:grid;place-items:center;color:#fff;font-family:var(--pixel);font-size:18px;pointer-events:none}
+.comp .et{position:absolute;top:12px;font-family:var(--mini);font-size:11px;color:#fff;background:rgba(26,27,31,.75);padding:6px 9px;border-radius:8px}
+.comp .et.a{left:12px}.comp .et.d{right:12px;background:var(--azul)}
+.comp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+.ad-lado{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.ad-lado .card{margin:0}
+.dica{font-family:var(--mini);font-size:11px;color:var(--titanio);text-align:center;margin-top:12px}
+/* modelos */
+.modelos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.modelo{background:#fff;border:2px solid var(--grafite);border-radius:22px;overflow:hidden;box-shadow:0 6px 0 var(--grafite)}
+.modelo .fotos{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--grafite)}
+.modelo img{width:100%;height:280px;object-fit:cover;object-position:top;cursor:zoom-in}
+.modelo .info{padding:16px 18px}
+.modelo .info b{font-family:var(--pixel);font-size:22px;display:block}
+.modelo .info span{font-family:var(--mini);font-size:10px;color:var(--azul)}
+.zoom{position:fixed;inset:0;z-index:90;background:rgba(10,10,14,.92);display:none;place-items:center;padding:20px;cursor:zoom-out}
+.zoom.on{display:grid}
+.zoom img{max-height:90vh;max-width:100%;border-radius:16px}
+/* histórias */
+.historias{background:var(--grafite);color:#fff;overflow:hidden}
+.historias .cab p{color:#c9c9d2}
+.historias .kicker{color:var(--azul-claro)}.historias .kicker::before{background:var(--azul-claro)}
+.reel{border-radius:22px;overflow:hidden;border:3px solid #fff;box-shadow:0 0 0 3px var(--azul);aspect-ratio:16/9;background:#000;position:relative}
+.reel video{width:100%;height:100%;object-fit:cover}
+.reel .et{position:absolute;left:14px;top:14px;font-family:var(--mini);font-size:11px;background:var(--azul);padding:6px 10px;border-radius:8px}
+.cenas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.cena{border-radius:16px;overflow:hidden;position:relative;border:2px solid #34353c;aspect-ratio:16/9;background:#000}
+.cena video{width:100%;height:100%;object-fit:cover}
+.cena span{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 9px;font-size:13px;font-weight:500;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.cena i{position:absolute;left:10px;top:10px;font-style:normal;font-family:var(--mini);font-size:10px;background:rgba(26,27,31,.75);padding:4px 7px;border-radius:6px}
+@media (max-width:900px){
+  .ad{grid-template-columns:1fr}
+  .modelos{grid-template-columns:1fr}
+  .modelo img{height:240px}
+  .cenas{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+}
+
 /* revelar */
 .rev{opacity:0;transform:translateY(24px)}
 .rev.vis{opacity:1;transform:none;transition:opacity .5s steps(5),transform .5s steps(5)}
@@ -262,7 +306,7 @@ footer img{height:22px}
   <div class="wrap">
     <a href="#topo" class="logo"><i></i>Nexus IA</a>
     <div class="nav-links">
-      <a href="#portfolio">Portfólio</a><a href="#fases">O que aprende</a><a href="#oferta">Preço</a><a href="#faq">Dúvidas</a>
+      <a href="#antes-depois">Antes e depois</a><a href="#portfolio">Portfólio</a><a href="#historias">Histórias</a><a href="#fases">O que aprende</a><a href="#oferta">Preço</a><a href="#faq">Dúvidas</a>
     </div>
     <a href="#oferta" class="btn">R$ 47</a>
   </div>
@@ -283,11 +327,11 @@ footer img{height:22px}
       <div class="pixels" id="pixels"></div>
       <div class="celular">
         <div class="tela" id="tela">
-          <video id="vA" src="media/troca-a.mp4" poster="media/troca-a.jpg" muted playsinline loop autoplay preload="auto"></video>
-          <video id="vB" class="off" src="media/troca-b.mp4" poster="media/troca-b.jpg" muted playsinline loop preload="auto"></video>
+          <video id="vA" src="media/aa-antes.mp4" poster="media/aa-antes.jpg" muted playsinline loop autoplay preload="auto"></video>
+          <video id="vB" class="off" autoplay src="media/aa-depois.mp4" poster="media/aa-depois.jpg" muted playsinline loop preload="auto"></video>
           <div class="glitch"></div>
           <div class="chip"><b></b>REC · IA</div>
-          <div class="rotulo"><span id="rot">Personagem A</span><small style="font-family:var(--mini);font-size:10px">troca ▸</small></div>
+          <div class="rotulo"><span id="rot">Antes</span><small style="font-family:var(--mini);font-size:10px">troca ▸</small></div>
         </div>
       </div>
       <div class="sprite s-criador px" role="img" aria-label="Criador em pixel art filmando com o celular"></div>
@@ -300,9 +344,36 @@ footer img{height:22px}
 </header>
 
 <div class="ticker" aria-hidden="true"><div class="faixa">
-  <span>TROCA DE PERSONAGEM</span><span>PERSONAGEM DE IA</span><span>CARTOON 3D</span><span>VÍDEO COMERCIAL</span><span>CINEMATOGRÁFICO</span><span>HIGGSFIELD</span><span>SEM PARECER IA</span>
-  <span>TROCA DE PERSONAGEM</span><span>PERSONAGEM DE IA</span><span>CARTOON 3D</span><span>VÍDEO COMERCIAL</span><span>CINEMATOGRÁFICO</span><span>HIGGSFIELD</span><span>SEM PARECER IA</span>
+  <span>TROCA DE PERSONAGEM</span><span>PERSONAGEM DE IA</span><span>CARTOON 3D</span><span>VÍDEO COMERCIAL</span><span>CINEMATOGRÁFICO</span><span>HISTÓRIAS</span><span>HIGGSFIELD</span><span>SEM PARECER IA</span>
+  <span>TROCA DE PERSONAGEM</span><span>PERSONAGEM DE IA</span><span>CARTOON 3D</span><span>VÍDEO COMERCIAL</span><span>CINEMATOGRÁFICO</span><span>HISTÓRIAS</span><span>HIGGSFIELD</span><span>SEM PARECER IA</span>
 </div></div>
+
+<!-- ANTES E DEPOIS -->
+<section id="antes-depois">
+  <div class="wrap">
+    <div class="cab rev">
+      <span class="kicker">ANTES E DEPOIS</span>
+      <h2>Mesmo vídeo. <span class="azul">Outra pessoa.</span></h2>
+      <p>Arraste a barra: de um lado o vídeo original gravado no celular, do outro a troca de personagem feita com IA. Mesmo movimento, mesma luz, mesmo cenário.</p>
+    </div>
+    <div class="ad">
+      <div class="rev">
+        <div class="comp" id="comp">
+          <video id="cD" src="media/aa-depois.mp4" poster="media/aa-depois.jpg" muted playsinline loop preload="metadata"></video>
+          <video id="cA" class="topo-v" src="media/aa-antes.mp4" poster="media/aa-antes.jpg" muted playsinline loop preload="metadata"></video>
+          <div class="linha"></div><div class="alca">⇆</div>
+          <span class="et a">ANTES</span><span class="et d">DEPOIS · IA</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois">
+        </div>
+        <p class="dica">◂ ARRASTE PARA COMPARAR ▸</p>
+      </div>
+      <div class="ad-lado">
+        <div class="card rev"><video src="media/ab-troca.mp4" poster="media/ab-troca.jpg" muted playsinline loop preload="none" data-auto></video><span class="tag">TROCA AO VIVO</span><span class="leg">Começa com quem gravou e vira a personagem no meio do vídeo</span></div>
+        <div class="card rev"><video src="media/ac-detalhes.mp4" poster="media/ac-detalhes.jpg" muted playsinline loop preload="none" data-auto></video><span class="tag">LADO A LADO</span><span class="leg">Original e IA juntos: olha o nível de detalhe</span></div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- COMO FUNCIONA -->
 <section>
@@ -354,6 +425,37 @@ footer img{height:22px}
   </div>
 </section>
 
+
+<!-- MODELOS -->
+<section id="modelos">
+  <div class="wrap">
+    <div class="cab rev">
+      <span class="kicker">MINHAS MODELOS DE IA</span>
+      <h2>Personagens que <span class="azul">não existem.</span></h2>
+      <p>Todas criadas do zero com IA, com o mesmo rosto em qualquer foto ou vídeo. São as referências que eu uso na troca de personagem. No curso você cria a sua.</p>
+    </div>
+    <div class="modelos">
+      <div class="modelo rev"><div class="fotos"><img src="media/mod-ruiva-selfie.jpg" alt="Modelo 01, selfie criada com IA" loading="lazy"><img src="media/mod-ruiva-corpo.jpg" alt="Modelo 01, referência de corpo criada com IA" loading="lazy"></div><div class="info"><span>RUIVA · SELFIE E CORPO INTEIRO</span><b>Modelo 01</b></div></div>
+      <div class="modelo rev"><div class="fotos"><img src="media/mod-negra-selfie.jpg" alt="Modelo 02, selfie criada com IA" loading="lazy"><img src="media/mod-negra-folha.jpg" alt="Modelo 02, referência de corpo criada com IA" loading="lazy"></div><div class="info"><span>SELFIE E FOLHA DE PERSONAGEM</span><b>Modelo 02</b></div></div>
+      <div class="modelo rev"><div class="fotos"><img src="media/mod-loira-selfie.jpg" alt="Modelo 03, selfie criada com IA" loading="lazy"><img src="media/mod-loira-folha.jpg" alt="Modelo 03, referência de corpo criada com IA" loading="lazy"></div><div class="info"><span>SELFIE E FOLHA DE PERSONAGEM</span><b>Modelo 03</b></div></div>
+    </div>
+    <p class="nota">▸ Toque na foto para ampliar. Imagens geradas por inteligência artificial.</p>
+  </div>
+</section>
+
+<!-- HISTÓRIAS -->
+<section class="historias" id="historias">
+  <div class="wrap">
+    <div class="cab rev">
+      <span class="kicker">CRIAÇÃO DE HISTÓRIAS</span>
+      <h2 style="color:#fff">Histórias inteiras, <span style="color:var(--azul-claro)">cena por cena.</span></h2>
+      <p>Um mini-documentário sobre os biomas do Brasil que eu criei na Higgsfield: do mapa da abertura até a onça no Pantanal. No curso você aprende a montar a sua história do roteiro ao último take.</p>
+    </div>
+    <div class="reel rev"><video src="media/hist-reel.mp4" poster="media/hist-reel.jpg" muted playsinline loop preload="none" data-auto></video><span class="et">FEITO NA HIGGSFIELD</span></div>
+    <div class="cenas"><div class="cena rev"><video src="media/hist-26.mp4" poster="media/hist-26.jpg" muted playsinline loop preload="none" data-auto></video><i>Abertura</i><span>O mapa sendo desenhado</span></div><div class="cena rev"><video src="media/hist-27.mp4" poster="media/hist-27.jpg" muted playsinline loop preload="none" data-auto></video><i>Lençóis</i><span>Pôr do sol nas lagoas</span></div><div class="cena rev"><video src="media/hist-33.mp4" poster="media/hist-33.jpg" muted playsinline loop preload="none" data-auto></video><i>Mangue</i><span>Guarás no manguezal</span></div><div class="cena rev"><video src="media/hist-34.mp4" poster="media/hist-34.jpg" muted playsinline loop preload="none" data-auto></video><i>Cerrado</i><span>Araras no paredão</span></div><div class="cena rev"><video src="media/hist-35.mp4" poster="media/hist-35.jpg" muted playsinline loop preload="none" data-auto></video><i>Caatinga</i><span>A seca e a primeira chuva</span></div><div class="cena rev"><video src="media/hist-40.mp4" poster="media/hist-40.jpg" muted playsinline loop preload="none" data-auto></video><i>Pantanal</i><span>Onça na beira do rio</span></div></div>
+  </div>
+</section>
+
 <!-- FASES -->
 <section id="fases">
   <div class="wrap">
@@ -367,7 +469,7 @@ footer img{height:22px}
       <div class="fase rev"><div class="lv">02</div><div><h3>Seu personagem de IA</h3><p>Crie um personagem só seu, com o mesmo rosto em todas as cenas: corpo, cabelo, roupa e estilo.</p><div class="xp"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
       <div class="fase rev"><div class="lv">03</div><div><h3>Troca de personagem</h3><p>Grave você e coloque o personagem no seu lugar, copiando cada movimento. Troca de rosto, corpo e roupa.</p><div class="xp"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
       <div class="fase rev"><div class="lv">04</div><div><h3>Sem cara de IA</h3><p>Luz, enquadramento e corte seco no gesto (o estalo de dedo) para o vídeo parecer gravado de verdade.</p><div class="xp"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
-      <div class="fase rev"><div class="lv">05</div><div><h3>Cartoon e cinema</h3><p>Personagens 3D em cenário real, câmera olho de peixe, takes de cinema e trocas rápidas de câmera.</p><div class="xp"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+      <div class="fase rev"><div class="lv">05</div><div><h3>Cartoon, cinema e histórias</h3><p>Personagens 3D em cenário real, takes de cinema e histórias contadas cena por cena, como um documentário.</p><div class="xp"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
       <div class="fase rev"><div class="lv">06</div><div><h3>Postar e vender</h3><p>Como montar o perfil, o que postar e como oferecer vídeos com IA para empresas e clientes.</p><div class="xp"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
       <div class="fase fase-destaque rev"><div><span class="kicker" style="color:var(--azul-claro)">FASE BÔNUS</span><h3 style="margin:10px 0 6px;font-size:28px">Crie o seu mascote viral</h3><p>O mesmo método que uso na série cartoon: um personagem com estilo próprio, que o público reconhece em qualquer vídeo.</p></div><div class="sprite s-lagarto"></div></div>
     </div>
@@ -434,7 +536,7 @@ footer img{height:22px}
         <li>6 fases em vídeo, do zero ao vídeo postado</li>
         <li>Troca de personagem: rosto, corpo e roupa</li>
         <li>Criação do seu personagem de IA</li>
-        <li>Cartoon, comercial e cinema com IA</li>
+        <li>Cartoon, histórias, comercial e cinema com IA</li>
         <li>3 bônus: prompts, checklist e tabela de preços</li>
       </ul>
       <a href="#" class="btn" data-checkout>Garantir minha vaga <span class="seta">▶</span></a>
@@ -499,6 +601,8 @@ footer img{height:22px}
   </div>
 </footer>
 
+<div class="zoom" id="zoom"><img alt=""></div>
+
 <div class="barra" id="barra">
   <div><b>R$ 47</b><small>ACESSO IMEDIATO</small></div>
   <a href="#" class="btn" data-checkout>Quero o curso ▶</a>
@@ -529,8 +633,9 @@ setInterval(()=>{
   setTimeout(()=>{
     lado=1-lado;
     const on=lado?vB:vA, off=lado?vA:vB;
-    on.currentTime=0; on.play().catch(()=>{}); on.classList.remove('off'); off.classList.add('off');
-    rot.textContent= lado ? 'Personagem B' : 'Personagem A';
+    on.play().catch(()=>{}); on.classList.remove('off'); off.classList.add('off');
+    rot.textContent= lado ? 'Depois · IA' : 'Antes';
+    if(on.currentTime!==undefined){on.currentTime=off.currentTime||0;}
   },250);
 },3200);
 
@@ -561,6 +666,23 @@ document.querySelectorAll('.aba').forEach(a=>a.addEventListener('click',()=>{
   const f=a.dataset.f;
   document.querySelectorAll('#galeria .card').forEach(c=>c.classList.toggle('some',f!=='todos'&&c.dataset.c!==f));
 }));
+
+
+/* comparador antes/depois */
+const comp=document.getElementById('comp'), cA=document.getElementById('cA'), cD=document.getElementById('cD');
+comp.querySelector('input').addEventListener('input',e=>comp.style.setProperty('--x',e.target.value+'%'));
+const sync=()=>{ if(Math.abs(cA.currentTime-cD.currentTime)>0.15) cA.currentTime=cD.currentTime; };
+new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){cD.play().catch(()=>{});cA.play().catch(()=>{});} else {cD.pause();cA.pause();} }),{threshold:.3}).observe(comp);
+setInterval(sync,1000);
+
+/* vídeos extras: tocam só quando aparecem */
+const vio2=new IntersectionObserver(es=>es.forEach(e=>{ const v=e.target; if(e.isIntersecting) v.play().catch(()=>{}); else v.pause(); }),{threshold:.3});
+document.querySelectorAll('video[data-auto]').forEach(v=>vio2.observe(v));
+
+/* ampliar foto das modelos */
+const zoom=document.getElementById('zoom');
+document.querySelectorAll('.modelo img').forEach(im=>im.addEventListener('click',()=>{zoom.querySelector('img').src=im.src;zoom.classList.add('on');}));
+zoom.addEventListener('click',()=>zoom.classList.remove('on'));
 
 /* barra fixa no celular */
 const barra=document.getElementById('barra'), heroEnd=()=>document.querySelector('.hero').offsetHeight;
