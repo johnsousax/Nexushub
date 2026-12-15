@@ -94,7 +94,7 @@ nav .btn{font-size:15px;padding:9px 16px;border-width:2px;box-shadow:0 4px 0 var
 .tela .glitch{position:absolute;inset:0;pointer-events:none;opacity:0;
   background:repeating-linear-gradient(0deg,rgba(31,91,255,.9) 0 6px,transparent 6px 14px);mix-blend-mode:screen}
 .tela.trocando .glitch{animation:glitch .5s steps(5) 1}
-@keyframes glitch{0%{opacity:1;transform:translateY(-100%)}100%{opacity:1;transform:translateY(100%)}}
+@keyframes glitch{0%{opacity:1;transform:translateY(-100%)}90%{opacity:1}100%{opacity:0;transform:translateY(100%)}}
 .tela .chip{position:absolute;top:14px;left:14px;font-family:var(--mini);font-size:10px;color:#fff;background:rgba(26,27,31,.7);padding:6px 9px;border-radius:8px;display:flex;gap:6px;align-items:center}
 .tela .chip b{width:7px;height:7px;background:#ff3b3b;border-radius:2px;animation:pisca 1s steps(2) infinite}
 .tela .rotulo{position:absolute;bottom:14px;left:14px;right:14px;font-family:var(--pixel);color:#fff;font-size:17px;display:flex;justify-content:space-between;align-items:center}
@@ -239,7 +239,7 @@ footer img{height:22px}
 .comp .et{position:absolute;top:12px;font-family:var(--mini);font-size:11px;color:#fff;background:rgba(26,27,31,.75);padding:6px 9px;border-radius:8px}
 .comp .et.a{left:12px}.comp .et.d{right:12px;background:var(--azul)}
 .comp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
-.ad-lado{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.ad-lado{display:grid;gap:14px;max-width:420px;width:100%;margin-inline:auto}
 .ad-lado .card{margin:0}
 .dica{font-family:var(--mini);font-size:11px;color:var(--titanio);text-align:center;margin-top:12px}
 /* modelos */
@@ -327,8 +327,7 @@ footer img{height:22px}
       <div class="pixels" id="pixels"></div>
       <div class="celular">
         <div class="tela" id="tela">
-          <video id="vA" src="media/aa-antes.mp4" poster="media/aa-antes.jpg" muted playsinline loop autoplay preload="auto"></video>
-          <video id="vB" class="off" autoplay src="media/aa-depois.mp4" poster="media/aa-depois.jpg" muted playsinline loop preload="auto"></video>
+          <video id="vA" src="media/ab-troca.mp4" poster="media/ab-troca.jpg" muted playsinline loop autoplay preload="auto"></video>
           <div class="glitch"></div>
           <div class="chip"><b></b>REC · IA</div>
           <div class="rotulo"><span id="rot">Antes</span><small style="font-family:var(--mini);font-size:10px">troca ▸</small></div>
@@ -368,7 +367,6 @@ footer img{height:22px}
         <p class="dica">◂ ARRASTE PARA COMPARAR ▸</p>
       </div>
       <div class="ad-lado">
-        <div class="card rev"><video src="media/ab-troca.mp4" poster="media/ab-troca.jpg" muted playsinline loop preload="none" data-auto></video><span class="tag">TROCA AO VIVO</span><span class="leg">Começa com quem gravou e vira a personagem no meio do vídeo</span></div>
         <div class="card rev"><video src="media/ac-detalhes.mp4" poster="media/ac-detalhes.jpg" muted playsinline loop preload="none" data-auto></video><span class="tag">LADO A LADO</span><span class="leg">Original e IA juntos: olha o nível de detalhe</span></div>
       </div>
     </div>
@@ -407,19 +405,14 @@ footer img{height:22px}
       <button class="aba" data-f="cine">CINEMA</button>
     </div>
     <div class="galeria" id="galeria">
-      <div class="card" data-c="troca"><video data-src="media/troca-a.mp4" poster="media/troca-a.jpg" muted playsinline loop preload="none"></video><span class="tag">TROCA</span><span class="leg">Personagem de IA no lugar de quem gravou</span></div>
-      <div class="card" data-c="cartoon"><video data-src="media/cartoon-praia.mp4" poster="media/cartoon-praia.jpg" muted playsinline loop preload="none"></video><span class="tag">CARTOON</span><span class="leg">Série cartoon na quebrada</span></div>
       <div class="card" data-c="troca"><video data-src="media/modelo-selfie.mp4" poster="media/modelo-selfie.jpg" muted playsinline loop preload="none"></video><span class="tag">TROCA</span><span class="leg">Selfie falando, com a minha modelo de IA</span></div>
-      <div class="card" data-c="cartoon"><video data-src="media/cartoon-moto.mp4" poster="media/cartoon-moto.jpg" muted playsinline loop preload="none"></video><span class="tag">CARTOON</span><span class="leg">Câmera olho de peixe, ação o tempo todo</span></div>
       <div class="card" data-c="ads"><video data-src="media/ad-familia.mp4" poster="media/ad-familia.jpg" muted playsinline loop preload="none"></video><span class="tag">COMERCIAL</span><span class="leg">Anúncio para cliente de saúde</span></div>
       <div class="card" data-c="cine"><video data-src="media/cine-lencois.mp4" poster="media/cine-lencois.jpg" muted playsinline loop preload="none"></video><span class="tag">CINEMA</span><span class="leg">Lençóis Maranhenses, sem sair de casa</span></div>
-      <div class="card" data-c="troca"><video data-src="media/troca-b.mp4" poster="media/troca-b.jpg" muted playsinline loop preload="none"></video><span class="tag">TROCA</span><span class="leg">Troca de roupa e de personagem no mesmo take</span></div>
+      <div class="card" data-c="troca"><video data-src="media/ab-troca.mp4" poster="media/ab-troca.jpg" muted playsinline loop preload="none"></video><span class="tag">TROCA</span><span class="leg">Começa com quem gravou e vira a loira no estalo de dedo</span></div>
       <div class="card" data-c="cartoon"><video data-src="media/cartoon-grana.mp4" poster="media/cartoon-grana.jpg" muted playsinline loop preload="none"></video><span class="tag">CARTOON</span><span class="leg">Personagem 3D em cenário real</span></div>
       <div class="card" data-c="cartoon"><video data-src="media/cartoon-paredao.mp4" poster="media/cartoon-paredao.jpg" muted playsinline loop preload="none"></video><span class="tag">CARTOON</span><span class="leg">Baile de favela com multidão</span></div>
       <div class="card" data-c="ads"><video data-src="media/ad-medica.mp4" poster="media/ad-medica.jpg" muted playsinline loop preload="none"></video><span class="tag">COMERCIAL</span><span class="leg">Médica em atendimento online</span></div>
-      <div class="card" data-c="cartoon"><video data-src="media/cartoon-dj.mp4" poster="media/cartoon-dj.jpg" muted playsinline loop preload="none"></video><span class="tag">CARTOON</span><span class="leg">Clipe com DJ e paredão</span></div>
       <div class="card" data-c="cine"><video data-src="media/cine-jeep.mp4" poster="media/cine-jeep.jpg" muted playsinline loop preload="none"></video><span class="tag">CINEMA</span><span class="leg">Take de cinema para turismo</span></div>
-      <div class="card" data-c="cartoon"><video data-src="media/cartoon-baile.mp4" poster="media/cartoon-baile.jpg" muted playsinline loop preload="none"></video><span class="tag">CARTOON</span><span class="leg">O mesmo personagem em várias cenas</span></div>
     </div>
     <p class="nota">▸ Trechos curtos e sem som dos vídeos originais.</p>
   </div>
@@ -625,19 +618,14 @@ document.querySelectorAll('[data-checkout]').forEach(b=>{
 const t=document.querySelector('.typed'); const txt=t.dataset.text; let i=0;
 (function tip(){ t.textContent=txt.slice(0,i); if(i++<txt.length) setTimeout(tip,70); })();
 
-/* troca de personagem no celular */
-const vA=document.getElementById('vA'), vB=document.getElementById('vB'), tela=document.getElementById('tela'), rot=document.getElementById('rot');
-let lado=0;
-setInterval(()=>{
-  tela.classList.remove('trocando'); void tela.offsetWidth; tela.classList.add('trocando');
-  setTimeout(()=>{
-    lado=1-lado;
-    const on=lado?vB:vA, off=lado?vA:vB;
-    on.play().catch(()=>{}); on.classList.remove('off'); off.classList.add('off');
-    rot.textContent= lado ? 'Depois · IA' : 'Antes';
-    if(on.currentTime!==undefined){on.currentTime=off.currentTime||0;}
-  },250);
-},3200);
+/* troca de personagem no celular: homem -> loira no estalo de dedo (6,35 s) */
+const vA=document.getElementById('vA'), tela=document.getElementById('tela'), rot=document.getElementById('rot');
+const CORTE=6.35; let depois=false;
+vA.addEventListener('timeupdate',()=>{
+  const d=vA.currentTime>=CORTE;
+  if(d!==depois){ depois=d; rot.textContent=d?'Depois · IA':'Antes';
+    if(d){ tela.classList.remove('trocando'); void tela.offsetWidth; tela.classList.add('trocando'); } }
+});
 
 /* pixels subindo no palco */
 const px=document.getElementById('pixels');
